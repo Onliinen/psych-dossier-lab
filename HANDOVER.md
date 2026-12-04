@@ -6,6 +6,7 @@ This handover document summarizes the current implementation of **Psych Dossier 
 
 ## 1. Project Overview & Constraints
 - **Purpose**: Final semester psychology project — an interactive, shareable "Classified Lab Dossier" simulating 6 classic cognitive & social psychology experiments.
+- **Presentation Date**: **December 15, 2026 (12/15)** *(corrected from the older 11/03 / Nov 2 reference in the prompt)*.
 - **Zero-API Static Architecture**: Pure vanilla **HTML + CSS + JavaScript**. No backend, no build step, no external API keys, and 100% playable by a single user.
 - **Bilingual**: Full `zh-TW` (Traditional Chinese) and `en` (English) support via live switching (`#lang-toggle`).
 - **Privacy Rule**: Repo name (`psych-dossier-lab`) and all project files intentionally exclude personal names and student IDs.
