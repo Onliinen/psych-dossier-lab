@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT DOSSIER // 機密心理檔案室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="lab-desk">
+    <div class="dossier-wrapper">
+      <!-- Top Archival File Tab & Language Bar -->
+      <header class="dossier-topbar">
+        <div class="folder-tab">
+          <span class="tab-code">FILE // PSY-1951-85</span>
+          <span class="tab-dot" aria-hidden="true"></span>
+          <span id="subject-badge" class="subject-badge">SUBJECT #----</span>
+        </div>
+
+        <div class="topbar-controls">
+          <button
+            id="lang-toggle"
+            class="lang-btn"
+            type="button"
+            aria-label="Switch language"
+          >
+            <span class="lang-pill active" data-lang="zh-TW">繁中</span>
+            <span class="lang-sep">/</span>
+            <span class="lang-pill" data-lang="en">EN</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Manila Paper Document -->
+      <main id="dossier-sheet" class="dossier-sheet" aria-live="polite">
+        <!-- Stamp Watermark Header -->
+        <div class="sheet-meta">
+          <div class="meta-left">
+            <span class="meta-label" data-i18n="labTitle">BEHAVIORAL OBSERVATION ARCHIVE</span>
+            <span class="meta-sub" data-i18n="labSub">DEPARTMENT OF APPLIED COGNITION &amp; SOCIAL DYNAMICS</span>
+          </div>
+          <div id="classification-stamp" class="stamp stamp-secret" data-i18n="stampConfidential">
+            CONFIDENTIAL
+          </div>
+        </div>
+
+        <!-- Progress Strip (visible during trials) -->
+        <section id="progress-strip" class="progress-strip hidden" aria-label="Experiment Progress">
+          <div class="progress-header">
+            <span id="progress-label">PROTOCOL 01 / 06</span>
+            <span id="progress-category" class="category-tag">COGNITIVE</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </section>
+
+        <!-- Dynamic View Container -->
+        <div id="app-view" class="app-view"></div>
+
+        <!-- Archival Footer -->
+        <footer class="sheet-footer">
+          <span class="footer-note" data-i18n="footerEthics">
+            EDUCATIONAL SIMULATION // ZERO EXTERNAL API // LOCAL BROWSER EXECUTION
+          </span>
+          <span class="footer-ref">REF: PSYCH-DOSSIER-LAB</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Hidden Canvas for Generating Shareable Dossier PNG Card -->
+  <canvas id="card-canvas" width="1080" height="1350" class="hidden" aria-hidden="true"></canvas>
+
+  <script src="i18n.js"></script>
+  <script src="experiments.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

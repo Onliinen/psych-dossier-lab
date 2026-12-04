@@ -1,0 +1,86 @@
+# Project Handover Guide (`psych-dossier-lab`)
+
+This handover document summarizes the current implementation of **Psych Dossier Lab** (`機密心理檔案室`) for manual testing and follow-up collaboration (e.g., with OpenCode).
+
+---
+
+## 1. Project Overview & Constraints
+- **Purpose**: Final semester psychology project — an interactive, shareable "Classified Lab Dossier" simulating 6 classic cognitive & social psychology experiments.
+- **Zero-API Static Architecture**: Pure vanilla **HTML + CSS + JavaScript**. No backend, no build step, no external API keys, and 100% playable by a single user.
+- **Bilingual**: Full `zh-TW` (Traditional Chinese) and `en` (English) support via live switching (`#lang-toggle`).
+- **Privacy Rule**: Repo name (`psych-dossier-lab`) and all project files intentionally exclude personal names and student IDs.
+- **Pending Future Work (Not Started Yet)**:
+  - PowerPoint presentation (`.pptx`) — **explicitly held** until the user finishes testing/refining the website.
+  - Final written report (Word/PDF).
+
+---
+
+## 2. File Map
+
+| File | Responsibility |
+| :--- | :--- |
+| `index.html` | Page shell, Google Fonts, folder tab header, language toggle, `#app-view` mount point, hidden `#card-canvas` (`1080x1350`) for PNG export. |
+| `styles.css` | Retro manila dossier styling, dark lab grid desk, `CONFIDENTIAL` / `DECLASSIFIED` stamps, SVG line board, peer feed, responsive layout (`<= 680px`). |
+| `i18n.js` | `window.I18N` dictionary (`zh-TW` and `en`) for UI labels, intake briefing, behavioral archetypes, and PNG card text. |
+| `experiments.js` | `window.EXPERIMENTS` — session randomizer (`createSessionConditions()`) and all 6 trial prompts, scoring rules, debriefing text, and academic citations. |
+| `app.js` | State machine (`intro` → `trial` → `report`), timer cleanup (`clearActiveTimers()`), UI renderers for each trial, behavioral score computation, and HTML5 Canvas PNG export. |
+| `README.md` | Public GitHub overview and local run instructions. |
+
+---
+
+## 3. State Machine & Hidden Experimental Variables (`app.js` + `experiments.js`)
+
+### Random Conditions per Session
+Initialized in `EXPERIMENTS.createSessionConditions()`:
+- `framingVariant`: `'gain'` | `'loss'` (Trial 01)
+- `anchorVariant`: `'low'` | `'high'` (Trial 02 — `NT$ 450 / $15` vs `NT$ 6,500 / $210`)
+- `bystanderVariant`: `'alone'` | `'crowd'` (Trial 05 — `1` vs `14` active sector participants)
+
+### Trial Flow & Key DOM IDs
+1. **Intro (`screen: 'intro'`)**: `#start-btn`
+2. **Trial 01 — Framing**: `.choice-btn[data-choice="sure"|"risky"]`
+3. **Trial 02 — Anchoring**:
+   - Step 1: `[data-dir="higher"|"lower"]`
+   - Step 2: `#anchor-range` slider + `#lock-estimate`
+   - Note: `responses.anchoring.langAtAnswer` records which currency scale (`zh-TW` NT$ vs `en` USD) was used at submission so debriefing normalization remains accurate even if the user toggles languages afterward.
+4. **Trial 03 — Sunk Cost**: `.choice-btn[data-choice="expensive"|"enjoyable"]`
+5. **Trial 04 — Asch Conformity**:
+   - Staggered confederate messages (`700ms` intervals via `addTimeout`) render into `#peer-list`.
+   - `.asch-opt` buttons (`A`, `B`, `C`) unlock after all 4 simulated peers post; `B` (`132px`) matches Target (`132px`), while confederates pick `C` (`168px`).
+6. **Trial 05 — Bystander Effect**:
+   - `12s` countdown (`addInterval`) updating `#countdown-pill`.
+   - `#bystander-help` vs `#bystander-wait` (auto-logs `wait` at `12s` if timer expires).
+7. **Trial 06 — Iterated Prisoner's Dilemma**:
+   - 3 rounds against local `Tit-for-Tat` opponent (`SUBJECT-X`: cooperates R1, then mirrors player's prior round).
+   - `.pd-move[data-move="C"|"D"]` with `450ms` simulated delay, followed by `#pd-finish`.
+8. **Report (`screen: 'report'`)**:
+   - Stamp flips to `DECLASSIFIED` / `已解密`.
+   - Displays 2 meters (`cogScore`, `socScore`), archetype, `#download-card-btn` (Canvas PNG download), `#restart-btn`, and 6 debriefing cards.
+
+---
+
+## 4. Verification Already Completed
+Verified locally via `python -m http.server 8765` in headless browser:
+- Zero JS console errors or uncaught page errors across full flow.
+- Tested bilingual switching (`zh-TW` ↔ `en`) on intro and final report screens.
+- Tested all 6 trials end-to-end, debriefing rendering, and PNG card generation (`subj-2026-xxx-dossier.png`).
+
+---
+
+## 5. Suggested Manual Checks & Possible OpenCode Tweaks
+When you test the site yourself (or ask OpenCode to refine it), here are high-value things to check/customize:
+1. **Scenario Tone & Relatability**: Review the wording in `experiments.js` (e.g., Trial 01 flu numbers, Trial 02 vintage stopwatch prices, Trial 03 camping vs board-game prices) to match your preferred campus vibe.
+2. **Timer Pacing**:
+   - Asch peer delay is currently `700ms` per message (`app.js` line ~341).
+   - Bystander countdown is `12s` (`app.js` line ~365).
+   - Adjust if you want faster/slower pacing during live class demos.
+3. **PNG Card Visual Polish**: Test `#download-card-btn` on both desktop and mobile browsers (especially Chinese font rendering inside `<canvas>` on different OSes).
+4. **Mobile QR Code Demo Check**: Open the GitHub Pages URL on your phone to confirm comfortable reading and button tapping on narrow screens.
+
+---
+
+## 6. Local Testing Command
+```bash
+python -m http.server 8080
+# Open http://localhost:8080
+```
