@@ -26,6 +26,7 @@ This handover document summarizes the current implementation of **Psych Dossier 
 | `experiments.js` | `window.EXPERIMENTS` — session randomizer (`createSessionConditions()`) and all 6 trial prompts, scoring rules, debriefing text, and academic citations. |
 | `app.js` | State machine (`intro` → `trial` → `report`), timer cleanup (`clearActiveTimers()`), UI renderers for each trial, behavioral score computation, and HTML5 Canvas PNG export. |
 | `README.md` | Public GitHub overview and local run instructions. |
+| `preview.png` | 1200×630 social-share preview used by `og:image` / `twitter:image`. |
 
 ---
 
@@ -61,10 +62,46 @@ Initialized in `EXPERIMENTS.createSessionConditions()`:
 ---
 
 ## 4. Verification Already Completed
-Verified locally via `python -m http.server 8765` in headless browser:
-- Zero JS console errors or uncaught page errors across full flow.
-- Tested bilingual switching (`zh-TW` ↔ `en`) on intro and final report screens.
-- Tested all 6 trials end-to-end, debriefing rendering, and PNG card generation (`subj-2026-xxx-dossier.png`).
+Verified locally via `python -m http.server` and on the deployed GitHub Pages site:
+- Zero JS console errors or uncaught page errors across the full flow.
+- Tested bilingual switching (`zh-TW` ↔ `en`) on intro, every trial, and the final report screen.
+- Tested all 6 trials end-to-end, including the 12-second bystander auto-timeout path, Tit-for-Tat retaliation, debriefing rendering, and PNG card generation (`subj-2026-xxx-dossier.png`).
+- Lighthouse (desktop) on the final build: **Accessibility 100 / Best Practices 100 / SEO 100**.
+
+---
+
+## 4b. Live Deployment (GitHub Pages)
+
+| Item | Value |
+| :--- | :--- |
+| Public URL | **https://onliinen.github.io/psych-dossier-lab/** |
+| GitHub repo | `https://github.com/Onliinen/psych-dossier-lab` |
+| Pages source | `main` branch, `/` (root) |
+| Build type | Legacy static build — no Actions workflow needed |
+| Link preview image | `preview.png` (1200×630, referenced by Open Graph / Twitter tags) |
+
+**To publish an update:** commit and push to `main`; GitHub Pages rebuilds automatically (usually under a minute). No build step, no secrets, no external API.
+
+```bash
+git add .
+git commit -m "Describe your change"
+git push origin main
+```
+
+`preview.png` is only used for link unfurls (LINE / Facebook / X / Slack). If the repo or custom domain changes, update the absolute URLs in the `<meta property="og:*">` and `canonical` tags in `index.html`.
+
+---
+
+## 4c. QA Pass — 2026-12-04
+
+Fixes and polish applied during the pre-presentation check:
+
+1. **Language toggle bug (fixed)** — clicking the already-active `繁中` or `EN` pill used to flip to the other language. The handler now switches to the exact pill clicked and ignores clicks on the active language (`app.js`, bottom).
+2. **Prisoner's Dilemma move loss (fixed)** — switching language during the 450 ms "SUBJECT-X is thinking" window cancelled the pending move. The chosen move is now stored in `state.trialTemp.pendingMove`, re-scheduled after re-render, and guarded against double resolution.
+3. **Accessibility** — corrected heading order (`h1 → h2` on intro and report), fixed the language button's accessible name, raised inactive language-pill opacity for contrast, and added an `aria-label` to the anchoring slider.
+4. **SEO / sharing** — added `meta description`, canonical URL, theme color, inline SVG favicon, Open Graph + Twitter Card tags, and a 1200×630 `preview.png`.
+5. **PNG download** — the temporary `<a>` element is now appended to the DOM before `click()` (better Safari/iOS compatibility) and removed afterwards.
+
 
 ---
 

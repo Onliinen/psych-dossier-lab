@@ -109,7 +109,7 @@
       <p class="dossier-lead">${t('introLead')}</p>
 
       <div class="briefing-box">
-        <h3>${t('briefingTitle')}</h3>
+        <h2>${t('briefingTitle')}</h2>
         <ol class="briefing-list">
           <li>${t('briefing1')}</li>
           <li>${t('briefing2')} <span class="redacted" title="Classified">CONTAINING DECEPTION</span></li>
@@ -240,6 +240,7 @@
             id="anchor-range"
             class="range-input"
             type="range"
+            aria-label="${state.lang === 'zh-TW' ? '你的估價' : 'Your estimate'}"
             min="${cfg.min}"
             max="${cfg.max}"
             step="${cfg.step}"
@@ -520,6 +521,7 @@
     const rounds = state.trialTemp.rounds;
     const currentRound = rounds.length + 1;
     const finished = rounds.length >= 3;
+    const pending = state.trialTemp.pendingMove || null;
 
     els.appView.innerHTML = `
       <div class="trial-code">${trial.code}</div>
@@ -586,13 +588,21 @@
           ? `<button id="pd-finish" class="btn btn-primary" type="button">${t('nextBtn')}</button>`
           : `
         <div id="pd-status" style="font-family:var(--font-mono);font-size:0.8rem;color:var(--ink-muted);margin-bottom:10px;">
-          ${isZh ? '請決定本回合策略：' : 'Lock in your move for this round:'}
+          ${
+            pending
+              ? isZh
+                ? 'SUBJECT-X 正在思考回應...'
+                : 'SUBJECT-X is locking in response...'
+              : isZh
+                ? '請決定本回合策略：'
+                : 'Lock in your move for this round:'
+          }
         </div>
         <div class="btn-row">
-          <button class="btn btn-primary pd-move" type="button" data-move="C">
+          <button class="btn btn-primary pd-move" type="button" data-move="C" ${pending ? 'disabled' : ''}>
             ${isZh ? '🤝 合作共享 (Cooperate)' : '🤝 Cooperate'}
           </button>
-          <button class="btn btn-danger pd-move" type="button" data-move="D">
+          <button class="btn btn-danger pd-move" type="button" data-move="D" ${pending ? 'disabled' : ''}>
             ${isZh ? '🗡 背叛獨佔 (Defect)' : '🗡 Defect'}
           </button>
         </div>
@@ -610,42 +620,59 @@
         advanceTrial();
       });
     } else {
-      const moveBtns = els.appView.querySelectorAll('.pd-move');
-      const statusEl = document.getElementById('pd-status');
-      moveBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const playerMove = btn.dataset.move;
-          moveBtns.forEach((b) => (b.disabled = true));
-          statusEl.textContent = isZh
-            ? 'SUBJECT-X 正在思考回應...'
-            : 'SUBJECT-X is locking in response...';
+      const resolveRound = (playerMove) => {
+        // Tit-for-Tat: Cooperate Round 1, then copy player's previous move
+        const botMove = rounds.length === 0 ? 'C' : rounds[rounds.length - 1].player;
+        let pPts = 0;
+        let bPts = 0;
+        if (playerMove === 'C' && botMove === 'C') {
+          pPts = 3;
+          bPts = 3;
+        } else if (playerMove === 'D' && botMove === 'C') {
+          pPts = 5;
+          bPts = 0;
+        } else if (playerMove === 'C' && botMove === 'D') {
+          pPts = 0;
+          bPts = 5;
+        } else {
+          pPts = 1;
+          bPts = 1;
+        }
 
-          // Tit-for-Tat: Cooperate Round 1, then copy player's previous move
-          const botMove = rounds.length === 0 ? 'C' : rounds[rounds.length - 1].player;
-          let pPts = 0;
-          let bPts = 0;
-          if (playerMove === 'C' && botMove === 'C') {
-            pPts = 3;
-            bPts = 3;
-          } else if (playerMove === 'D' && botMove === 'C') {
-            pPts = 5;
-            bPts = 0;
-          } else if (playerMove === 'C' && botMove === 'D') {
-            pPts = 0;
-            bPts = 5;
-          } else {
-            pPts = 1;
-            bPts = 1;
-          }
+        state.trialTemp.rounds.push({ player: playerMove, bot: botMove, pPts, bPts });
+        state.trialTemp.playerScore += pPts;
+        state.trialTemp.botScore += bPts;
+        renderTrial();
+      };
 
-          addTimeout(() => {
-            state.trialTemp.rounds.push({ player: playerMove, bot: botMove, pPts, bPts });
-            state.trialTemp.playerScore += pPts;
-            state.trialTemp.botScore += bPts;
-            renderTrial();
-          }, 450);
+      if (pending) {
+        // A language switch re-rendered the trial while SUBJECT-X was "thinking".
+        // Keep the chosen move and finish the round instead of dropping it.
+        addTimeout(() => {
+          if (state.trialTemp.pendingMove !== pending) return;
+          state.trialTemp.pendingMove = null;
+          resolveRound(pending);
+        }, 450);
+      } else {
+        const moveBtns = els.appView.querySelectorAll('.pd-move');
+        const statusEl = document.getElementById('pd-status');
+        moveBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const playerMove = btn.dataset.move;
+            state.trialTemp.pendingMove = playerMove;
+            moveBtns.forEach((b) => (b.disabled = true));
+            statusEl.textContent = isZh
+              ? 'SUBJECT-X 正在思考回應...'
+              : 'SUBJECT-X is locking in response...';
+
+            addTimeout(() => {
+              if (state.trialTemp.pendingMove !== playerMove) return;
+              state.trialTemp.pendingMove = null;
+              resolveRound(playerMove);
+            }, 450);
+          });
         });
-      });
+      }
     }
   }
 
@@ -734,7 +761,7 @@
       </div>
       <div id="download-status" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--stamp-green);min-height:18px;"></div>
 
-      <h3 class="debrief-section-title">${t('debriefHeading')}</h3>
+      <h2 class="debrief-section-title">${t('debriefHeading')}</h2>
       ${profile.debriefs
         .map(
           (d) => `
@@ -900,12 +927,21 @@
     const link = document.createElement('a');
     link.download = `${state.subjectId.toLowerCase()}-dossier.png`;
     link.href = canvas.toDataURL('image/png');
+    document.body.appendChild(link);
     link.click();
+    link.remove();
   }
 
   /* Language Switcher */
-  els.langToggle.addEventListener('click', () => {
-    state.lang = state.lang === 'zh-TW' ? 'en' : 'zh-TW';
+  els.langToggle.addEventListener('click', (event) => {
+    const pill = event.target.closest('.lang-pill');
+    const nextLang = pill
+      ? pill.dataset.lang
+      : state.lang === 'zh-TW'
+        ? 'en'
+        : 'zh-TW';
+    if (nextLang === state.lang) return;
+    state.lang = nextLang;
     render();
   });
 

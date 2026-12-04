@@ -3,7 +3,7 @@
 An interactive, bilingual (**繁體中文 / English**) psychology simulation web app styled as a retro classified lab dossier. Built as a **100% static, zero-API** browser experience so anyone can play solo anytime—online via GitHub Pages or offline.
 
 ## Live Demo
-- GitHub Pages: `https://onliinen.github.io/psych-dossier-lab/` *(enable GitHub Pages from `main` branch `/` root if not yet active)*
+- GitHub Pages: **https://onliinen.github.io/psych-dossier-lab/** — live from the `main` branch (`/` root). Share this URL directly; no install or account needed.
 
 ## 6 Classic Psychology Experiments Included
 
