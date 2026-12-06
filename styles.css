@@ -344,6 +344,51 @@ body {
   color: var(--ink-muted);
 }
 
+/* Informed consent */
+.consent-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 6px;
+  border: 1px dashed var(--paper-border);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.consent-box:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.consent-input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: var(--stamp-red);
+  cursor: pointer;
+}
+
+.consent-input:focus-visible {
+  outline: 2px solid var(--stamp-red);
+  outline-offset: 3px;
+}
+
+.consent-text {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-primary);
+}
+
+.consent-note {
+  margin: 0 0 18px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
 /* Buttons */
 .btn-row {
   display: flex;

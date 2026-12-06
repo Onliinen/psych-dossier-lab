@@ -3,6 +3,7 @@
   const state = {
     lang: 'zh-TW',
     screen: 'intro', // 'intro' | 'trial' | 'report'
+    consentGiven: false,
     trialIndex: 0,
     subjectId: generateSubjectId(),
     conditions: window.EXPERIMENTS.createSessionConditions(),
@@ -128,15 +129,43 @@
         </div>
       </div>
 
+      <label class="consent-box">
+        <input
+          id="consent-check"
+          class="consent-input"
+          type="checkbox"
+          ${state.consentGiven ? 'checked' : ''}
+          aria-describedby="consent-note"
+        />
+        <span class="consent-text">${t('consentLabel')}</span>
+      </label>
+      <p id="consent-note" class="consent-note">${t('consentNote')}</p>
+
       <div class="btn-row">
-        <button id="start-btn" class="btn btn-primary" type="button">${t('startBtn')}</button>
+        <button
+          id="start-btn"
+          class="btn btn-primary"
+          type="button"
+          ${state.consentGiven ? '' : 'disabled'}
+        >
+          ${t('startBtn')}
+        </button>
         <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-faint);">
           ${t('randomSeedNote')}
         </span>
       </div>
     `;
 
-    document.getElementById('start-btn').addEventListener('click', () => {
+    const consentCheck = document.getElementById('consent-check');
+    const startBtn = document.getElementById('start-btn');
+
+    consentCheck.addEventListener('change', () => {
+      state.consentGiven = consentCheck.checked;
+      startBtn.disabled = !state.consentGiven;
+    });
+
+    startBtn.addEventListener('click', () => {
+      if (!state.consentGiven) return;
       state.screen = 'trial';
       state.trialIndex = 0;
       state.trialTemp = {};
@@ -790,6 +819,7 @@
       state.conditions = window.EXPERIMENTS.createSessionConditions();
       state.responses = {};
       state.trialTemp = {};
+      state.consentGiven = false;
       state.trialIndex = 0;
       state.screen = 'intro';
       render();

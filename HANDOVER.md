@@ -125,6 +125,17 @@ Verified bibliographic details:
 
 ---
 
+## 4e. Informed Consent Gate — 2026-12-06
+
+- Added a required consent checkbox (`#consent-check`) to the intro screen.
+- `#start-btn` is disabled until the box is checked; the click handler also guards against bypassing the disabled state.
+- Consent state lives in `state.consentGiven`, so it survives a language switch on the intro screen.
+- `restart-btn` resets consent to unchecked; no consent value is stored or transmitted.
+- Added bilingual copy (`consentLabel`, `consentNote`) and `.consent-box` styling.
+- Checkbox is a native input with a visible focus ring and is described by the privacy note for screen readers.
+
+---
+
 ## 5. Suggested Manual Checks & Possible OpenCode Tweaks
 When you test the site yourself (or ask OpenCode to refine it), here are high-value things to check/customize:
 1. **Scenario Tone & Relatability**: Review the wording in `experiments.js` (e.g., Trial 01 flu numbers, Trial 02 vintage stopwatch prices, Trial 03 camping vs board-game prices) to match your preferred campus vibe.

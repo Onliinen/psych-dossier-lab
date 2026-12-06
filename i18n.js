@@ -18,6 +18,9 @@ window.I18N = {
     briefing1: '全程採單人本地模擬，無須等待他人連線，也不會收集任何個人姓名或學號。',
     briefing2: '部分關卡可能包含受控實驗操弄（如隨機分組或模擬同儕訊號），屬正常研究設計。',
     briefing3: '完成全部 6 個關卡後，將依據《心理學研究倫理》進行完整事後釋疑（Debriefing），並生成你的專屬「受試者觀察報告」。',
+    consentLabel:
+      '我已閱讀上述簡介，了解本模擬包含受控實驗操弄與完整事後釋疑，並同意以匿名方式參與。',
+    consentNote: '勾選後即可開始。你可以隨時關閉分頁退出，系統不會保存任何個人資料。',
     specTimeTitle: '預估時間',
     specTimeDesc: '約 2–3 分鐘（共 6 項經典實驗模擬）',
     specPrivacyTitle: '隱私與倫理',
@@ -85,6 +88,10 @@ window.I18N = {
     briefing1: 'Runs 100% solo in your browser. No live matchmaking required, and zero personal names or student IDs are collected.',
     briefing2: 'Some trials contain controlled experimental manipulations (random A/B assignment or simulated peer cues), consistent with lab methodology.',
     briefing3: 'Upon completion, a full ethical Debriefing will reveal hidden variables and generate your personal Subject Observation Report.',
+    consentLabel:
+      'I have read the briefing, understand that this simulation includes controlled manipulations and a full debriefing, and agree to participate anonymously.',
+    consentNote:
+      'Check the box to begin. You may close this tab at any time to withdraw; no personal data is stored.',
     specTimeTitle: 'ESTIMATED TIME',
     specTimeDesc: '2–3 minutes across 6 classic experiment simulations',
     specPrivacyTitle: 'ETHICS & PRIVACY',

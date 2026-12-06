@@ -24,6 +24,7 @@ An interactive, bilingual (**繁體中文 / English**) psychology simulation web
    3-round credit-split game against a local `Tit-for-Tat` (一報還一報) algorithmic partner.
 
 ## Key Features
+- **Informed Consent Gate**: requires an explicit consent checkbox before the first trial, with a clear "close the tab to withdraw" note.
 - **100% Solo & Zero External API**: All A/B conditions, simulated peers, countdowns, and game-theory opponents run locally in vanilla JavaScript.
 - **Full Ethical Debriefing (事後釋疑)**: Reveals hidden manipulations, shows the alternate A/B condition, and compares choices against published psychology studies.
 - **Instant Bilingual Toggle**: Switch between `繁中` and `EN` on any screen without losing progress.
