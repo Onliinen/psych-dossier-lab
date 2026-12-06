@@ -96,6 +96,7 @@ body {
 }
 
 .topbar-controls {
+  flex-shrink: 0;
   padding-bottom: 6px;
 }
 
@@ -103,6 +104,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
   background: #2e2a25;
   color: #e9e0ce;
   border: 1px solid #595246;
