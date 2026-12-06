@@ -168,9 +168,9 @@ Verified bibliographic details:
 
 ## 4h. Bilingual Presentation Deck — 2026-12-06
 
-- Created `psych-dossier-lab-presentation.pptx` (10 slides, 16:9 widescreen) using `python-pptx` in the project's classified manila dossier palette (`#1e1d1a` desk, `#f2e9d5` paper, `#9e2a2b` stamp red, `#2d6a4f` declassified green).
-- Full bilingual (`zh-TW` + `en`) coverage across: Cover (with `preview.png`), Project Motivation & Design Goals, System Architecture & Research Ethics, Trials 01–06, Declassification Report & PNG Export, Reference Audit & QA, 3-Minute Live Demo Guide, and Conclusion + APA 7th References.
-- Excludes personal names and student IDs per the privacy rule.
+- Created `psych-dossier-lab-presentation.pptx` (10 slides, 16:9 widescreen) using `python-pptx` in the project's classified manila dossier palette (`#1e1d1a` desk, `#f2e9d5` paper, `#9e2a2b` stamp red, `#2d6a4f` declassified green) with `KaiTi` typography for Chinese text.
+- Full bilingual (`zh-TW` + `en`) coverage across: Cover (with `preview.png` and presenter name `黎兆`), Project Motivation & Design Goals, System Architecture & Research Ethics, Trials 01–06, Declassification Report & PNG Export, Reference Audit & QA, 3-Minute Live Demo Guide, and Conclusion + APA 7th References.
+- Web app and repo files continue to exclude personal names and student IDs; presenter name `黎兆` appears only on the presentation cover slide as requested.
 
 ---
 
