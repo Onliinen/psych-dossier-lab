@@ -855,6 +855,44 @@ body {
   margin: 0;
 }
 
+/* Local response export */
+.export-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 6px 0 22px;
+  padding: 14px 16px;
+  border: 1px dashed var(--paper-border);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.export-copy {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.export-title {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.07em;
+  color: var(--ink-primary);
+}
+
+.export-note {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.export-panel .btn-row {
+  margin: 0;
+}
+
 /* Debriefing Accordion / Cards */
 .debrief-section-title {
   font-family: var(--font-mono);
@@ -908,6 +946,112 @@ body {
   margin: 6px 0;
 }
 
+.comparison-disclaimer {
+  margin: -6px 0 14px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.comparison-box {
+  margin: 10px 0 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--paper-border);
+  border-left: 3px solid var(--stamp-red);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.comparison-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 10px;
+}
+
+.comparison-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--stamp-red);
+}
+
+.comparison-caption {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.comparison-item + .comparison-item {
+  margin-top: 9px;
+}
+
+.comparison-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.comparison-label {
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--ink-primary);
+}
+
+.comparison-percent {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.comparison-track {
+  height: 9px;
+  background: var(--paper-alt);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.comparison-fill {
+  height: 100%;
+  background: var(--ink-faint);
+  border-radius: inherit;
+}
+
+.comparison-fill.is-user {
+  background: var(--stamp-red);
+}
+
+.comparison-user-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 2px;
+  background: var(--stamp-red);
+  color: #fff8f0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  vertical-align: 1px;
+}
+
+.comparison-note {
+  margin: 9px 0 0;
+  padding-top: 8px;
+  border-top: 1px dotted var(--paper-border);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
 .debrief-citation {
   margin-top: 8px;
   padding-top: 8px;
@@ -941,6 +1085,23 @@ body {
   .asch-layout,
   .metrics-grid {
     grid-template-columns: 1fr;
+  }
+
+  .export-panel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .export-panel .btn-row {
+    width: 100%;
+  }
+
+  .export-panel .btn {
+    flex: 1 1 auto;
+  }
+
+  .comparison-caption {
+    text-align: left;
   }
 
   .dossier-title {

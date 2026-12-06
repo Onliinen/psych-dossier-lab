@@ -93,11 +93,47 @@ window.EXPERIMENTS = {
         const isGain = cond.framingVariant === 'gain';
         const choseSure = result.choice === 'sure';
         const followedClassic = (isGain && choseSure) || (!isGain && !choseSure);
+        const comparison = {
+          caption: isGain
+            ? lang === 'zh-TW'
+              ? 'Tversky & Kahneman (1981)｜獲益框架組'
+              : 'Tversky & Kahneman (1981) | Gain-frame group'
+            : lang === 'zh-TW'
+              ? 'Tversky & Kahneman (1981)｜損失框架組'
+              : 'Tversky & Kahneman (1981) | Loss-frame group',
+          userTag: lang === 'zh-TW' ? '你的選擇' : 'YOUR CHOICE',
+          bars: isGain
+            ? [
+                {
+                  label: lang === 'zh-TW' ? '確定方案（PLAN A）' : 'Certain option (PLAN A)',
+                  percent: 72,
+                  isUser: choseSure,
+                },
+                {
+                  label: lang === 'zh-TW' ? '風險方案（PLAN B）' : 'Risky option (PLAN B)',
+                  percent: 28,
+                  isUser: !choseSure,
+                },
+              ]
+            : [
+                {
+                  label: lang === 'zh-TW' ? '確定方案（PLAN A）' : 'Certain option (PLAN A)',
+                  percent: 22,
+                  isUser: choseSure,
+                },
+                {
+                  label: lang === 'zh-TW' ? '風險方案（PLAN B）' : 'Risky option (PLAN B)',
+                  percent: 78,
+                  isUser: !choseSure,
+                },
+              ],
+        };
         if (lang === 'zh-TW') {
           return {
             name: '01｜框架效應 (Framing Effect)',
             manipulated: followedClassic,
             badge: followedClassic ? '符合經典框架偏移' : '抵抗框架影響',
+            comparison,
             yourAnswer: choseSure ? 'PLAN A（確定方案）' : 'PLAN B（機率賭注）',
             conditionText: isGain
               ? '你被隨機分派到【正面獲益框架】（強調「幾人保住健康」）。另一半受試者看到的其實是數學完全等價的【負面損失框架】（「確定 400 人感染」vs「2/3 機率 600 人感染」）。'
@@ -112,6 +148,7 @@ window.EXPERIMENTS = {
           name: '01 | Framing Effect',
           manipulated: followedClassic,
           badge: followedClassic ? 'Classic Framing Shift' : 'Frame-Resistant',
+          comparison,
           yourAnswer: choseSure ? 'PLAN A (Certain Option)' : 'PLAN B (Risky Gamble)',
           conditionText: isGain
             ? 'You were randomly assigned to the [GAIN FRAME] ("students stay healthy"). The other half of participants saw a mathematically identical [LOSS FRAME] ("400 infected" vs. "2/3 chance 600 infected").'
@@ -177,11 +214,35 @@ window.EXPERIMENTS = {
         const anchored = (isLow && ratio < 0.45) || (!isLow && ratio > 0.52);
         const formattedEst =
           result.langAtAnswer === 'en' ? `$${result.estimate}` : `NT$ ${result.estimate.toLocaleString()}`;
+        const comparison = {
+          caption:
+            lang === 'zh-TW'
+              ? 'Tversky & Kahneman (1974)｜兩組中位數估計'
+              : 'Tversky & Kahneman (1974) | Median estimates by anchor group',
+          userTag: lang === 'zh-TW' ? '你的組別' : 'YOUR GROUP',
+          bars: [
+            {
+              label: lang === 'zh-TW' ? '低錨組（輪盤 10）' : 'Low anchor (wheel 10)',
+              percent: 25,
+              isUser: isLow,
+            },
+            {
+              label: lang === 'zh-TW' ? '高錨組（輪盤 65）' : 'High anchor (wheel 65)',
+              percent: 45,
+              isUser: !isLow,
+            },
+          ],
+          note:
+            lang === 'zh-TW'
+              ? `你的估價：${formattedEst}。原研究數字是「聯合國非洲國家佔比」的中位數估計，不是碼錶價格。`
+              : `Your estimate: ${formattedEst}. The original figures are median estimates of the African-nation UN share, not stopwatch prices.`,
+        };
         if (lang === 'zh-TW') {
           return {
             name: '02｜錨定效應 (Anchoring Effect)',
             manipulated: anchored,
             badge: anchored ? '受初始錨點牽引' : '大幅脫離錨點',
+            comparison,
             yourAnswer: `初判「${result.direction === 'higher' ? '高於' : '低於'}」→ 最終估價 ${formattedEst}`,
             conditionText: isLow
               ? '你被隨機分派到【低錨點組】（NT$ 450 / $15）。另一半受試者看到的隨機參考數字高達【NT$ 6,500 / $210】！'
@@ -196,6 +257,7 @@ window.EXPERIMENTS = {
           name: '02 | Anchoring Effect',
           manipulated: anchored,
           badge: anchored ? 'Anchor-Pulled' : 'Adjusted Far Beyond Anchor',
+          comparison,
           yourAnswer: `Initial: ${result.direction.toUpperCase()} → Estimate: ${formattedEst}`,
           conditionText: isLow
             ? 'You were randomly assigned to the [LOW ANCHOR] ($15 / NT$ 450). The other half of subjects saw a [HIGH ANCHOR] ($210 / NT$ 6,500).'
@@ -265,11 +327,37 @@ window.EXPERIMENTS = {
       },
       debrief(result, _cond, lang) {
         const fellForTrap = result.choice === 'expensive';
+        const comparison = {
+          caption:
+            lang === 'zh-TW'
+              ? 'Arkes & Blumer (1985)｜滑雪之旅實驗 1（n = 61）'
+              : 'Arkes & Blumer (1985) | Ski Trip Experiment 1 (n = 61)',
+          userTag: lang === 'zh-TW' ? '你的選擇' : 'YOUR CHOICE',
+          bars: [
+            {
+              label:
+                lang === 'zh-TW'
+                  ? '選較貴但較不好玩（沉沒成本）'
+                  : 'Chose the pricier, less enjoyable trip (sunk cost)',
+              percent: 54,
+              isUser: fellForTrap,
+            },
+            {
+              label:
+                lang === 'zh-TW'
+                  ? '選較便宜但更好玩（理性）'
+                  : 'Chose the cheaper, more enjoyable trip (rational)',
+              percent: 46,
+              isUser: !fellForTrap,
+            },
+          ],
+        };
         if (lang === 'zh-TW') {
           return {
             name: '03｜沉沒成本謬誤 (Sunk Cost Fallacy)',
             manipulated: fellForTrap,
             badge: fellForTrap ? '陷入沉沒成本' : '理性割捨沉沒成本',
+            comparison,
             yourAnswer: fellForTrap ? '選擇 NT$ 1,800 露營（較貴但沒那麼想去的）' : '選擇 NT$ 600 派對（較便宜但更開心的）',
             conditionText: '本題為無分組情境陷阱：兩筆支出皆為「不可回收的過去成本」，不應影響未來的快樂最大化決策。',
             lesson:
@@ -282,6 +370,7 @@ window.EXPERIMENTS = {
           name: '03 | Sunk Cost Fallacy',
           manipulated: fellForTrap,
           badge: fellForTrap ? 'Sunk-Cost Pull' : 'Rational Forward-Looking',
+          comparison,
           yourAnswer: fellForTrap ? '$60 Camping (More expensive, less fun)' : '$20 Board-Game Night (Cheaper, more fun)',
           conditionText: 'Single-condition dilemma: Both payments are irrecoverable past costs and should not dictate future enjoyment.',
           lesson:
@@ -311,11 +400,38 @@ window.EXPERIMENTS = {
       debrief(result, _cond, lang) {
         const conformed = result.choice === 'C';
         const correct = result.choice === 'B';
+        const comparison = {
+          caption:
+            lang === 'zh-TW'
+              ? 'Asch (1951)｜關鍵題目從眾率'
+              : 'Asch (1951) | Conformity on critical trials',
+          userTag: lang === 'zh-TW' ? '你的選擇' : 'YOUR CHOICE',
+          bars: [
+            {
+              label: lang === 'zh-TW' ? '從眾（選 C）' : 'Conformed (chose C)',
+              percent: 32,
+              isUser: conformed,
+            },
+            {
+              label:
+                lang === 'zh-TW'
+                  ? '未從眾（選 A 或 B）'
+                  : 'Did not conform (chose A or B)',
+              percent: 68,
+              isUser: !conformed,
+            },
+          ],
+          note:
+            lang === 'zh-TW'
+              ? '原研究另指出約 75% 的受試者至少從眾一次；此處 32% 是關鍵題目層級的比例。'
+              : 'The original study also reported that ~75% conformed at least once; the 32% here is the critical-trial-level rate.',
+        };
         if (lang === 'zh-TW') {
           return {
             name: '04｜Asch 從眾效應 (Asch Conformity)',
             manipulated: conformed,
             badge: conformed ? '順應多數假訊息' : correct ? '抗壓堅持正確判斷' : '做出獨立非從眾選擇',
+            comparison,
             yourAnswer: `你選擇了線段 ${result.choice}（正確答案為 B）`,
             conditionText:
               '右側視窗裡的 4 位「線上受試者」SUBJ-104～402 其實全部都是瀏覽器預設的假人腳本（實驗同謀者 Confederates），系統刻意讓他們在 3 秒內一致說出明顯錯誤的答案 C。',
@@ -329,6 +445,7 @@ window.EXPERIMENTS = {
           name: '04 | Asch Conformity Experiment',
           manipulated: conformed,
           badge: conformed ? 'Conformed to Majority' : correct ? 'Independent & Accurate' : 'Non-Conforming',
+          comparison,
           yourAnswer: `You chose Line ${result.choice} (Exact match was Line B)`,
           conditionText:
             'The 4 "live peers" (SUBJ-104 to 402) were scripted confederate bots running locally in your browser—programmed to unanimously endorse the obviously wrong Line C.',
@@ -352,11 +469,35 @@ window.EXPERIMENTS = {
       debrief(result, cond, lang) {
         const isCrowd = cond.bystanderVariant === 'crowd';
         const helped = result.choice === 'help';
+        const comparison = {
+          caption:
+            lang === 'zh-TW'
+              ? `Darley & Latané (1968)｜${isCrowd ? '4 位旁觀者組' : '獨自一人組'}`
+              : `Darley & Latané (1968) | ${isCrowd ? '4-bystander group' : 'alone group'}`,
+          userTag: lang === 'zh-TW' ? '你的結果' : 'YOUR OUTCOME',
+          bars: [
+            {
+              label: lang === 'zh-TW' ? '出手幫忙' : 'Helped',
+              percent: isCrowd ? 31 : 85,
+              isUser: helped,
+            },
+            {
+              label: lang === 'zh-TW' ? '未出手幫忙' : 'Did not help',
+              percent: isCrowd ? 69 : 15,
+              isUser: !helped,
+            },
+          ],
+          note:
+            lang === 'zh-TW'
+              ? `你的條件：${isCrowd ? '群體（4 位旁觀者）' : '獨自一人'}；你的選擇：${helped ? '幫忙' : '等待'}。原研究另一組的幫忙率為 ${isCrowd ? '85%' : '31%'}。`
+              : `Your condition: ${isCrowd ? 'crowd (4 bystanders)' : 'alone'}; your choice: ${helped ? 'helped' : 'waited'}. The original study’s other condition helped at ${isCrowd ? '85%' : '31%'}.`,
+        };
         if (lang === 'zh-TW') {
           return {
             name: '05｜旁觀者效應 (Bystander Effect)',
             manipulated: isCrowd && !helped,
             badge: helped ? `立即通報救援（耗時 ${result.reactionSec} 秒）` : '觀望／延遲通報',
+            comparison,
             yourAnswer: helped ? '立即按下緊急聯絡鈴協助' : '先觀望 / 等待其他人處理',
             conditionText: isCrowd
               ? '系統刻意在你的螢幕上方顯示「目前同區共有 14 位受試者在線（含其他 13 人）」，模擬多人旁觀現場；另一組受試者看到的則是「僅你 1 人在線」。'
@@ -371,6 +512,7 @@ window.EXPERIMENTS = {
           name: '05 | Bystander Effect',
           manipulated: isCrowd && !helped,
           badge: helped ? `Intervened (${result.reactionSec}s)` : 'Delayed / Waited',
+          comparison,
           yourAnswer: helped ? 'Pressed Emergency Bell Immediately' : 'Waited / Assumed Others Would Act',
           conditionText: isCrowd
             ? 'Your terminal displayed "ACTIVE IN SECTOR: 14 PARTICIPANTS (13 OTHERS ONLINE)" to simulate a crowd. The control condition saw "1 PARTICIPANT (ONLY YOU)".'
@@ -394,13 +536,40 @@ window.EXPERIMENTS = {
       code: 'EXP-06 // ITERATED PRISONER’S DILEMMA',
       debrief(result, _cond, lang) {
         const coopCount = result.rounds.filter((r) => r.player === 'C').length;
+        const botCoopCount = result.rounds.filter((r) => r.bot === 'C').length;
         const playerTotal = result.playerScore;
         const botTotal = result.botScore;
+        const playerCoopPct = Math.round((coopCount / 3) * 100);
+        const botCoopPct = Math.round((botCoopCount / 3) * 100);
+        const comparison = {
+          caption:
+            lang === 'zh-TW'
+              ? 'Axelrod (1984)｜電腦錦標賽冠軍策略'
+              : 'Axelrod (1984) | Computer-tournament champion strategy',
+          userTag: lang === 'zh-TW' ? '你' : 'YOU',
+          bars: [
+            {
+              label: lang === 'zh-TW' ? '你的合作率' : 'Your cooperation rate',
+              percent: playerCoopPct,
+              isUser: true,
+            },
+            {
+              label: lang === 'zh-TW' ? 'Tit-for-Tat 的合作率' : 'Tit-for-Tat cooperation rate',
+              percent: botCoopPct,
+              isUser: false,
+            },
+          ],
+          note:
+            lang === 'zh-TW'
+              ? `你的得分 ${playerTotal} : ${botTotal}。Tit-for-Tat 第一回合必定合作，之後複製你上一回合的選擇。`
+              : `Your score ${playerTotal} : ${botTotal}. Tit-for-Tat always cooperates in Round 1, then mirrors your previous move.`,
+        };
         if (lang === 'zh-TW') {
           return {
             name: '06｜重複囚徒困境 (Prisoner’s Dilemma)',
             manipulated: coopCount === 0,
             badge: `合作 ${coopCount}/3 回合｜得分 ${playerTotal} : ${botTotal}`,
+            comparison,
             yourAnswer: result.rounds
               .map((r, i) => `R${i + 1}: ${r.player === 'C' ? '合作' : '背叛'}`)
               .join(' → '),
@@ -416,6 +585,7 @@ window.EXPERIMENTS = {
           name: '06 | Iterated Prisoner’s Dilemma',
           manipulated: coopCount === 0,
           badge: `Cooperated ${coopCount}/3 | Score ${playerTotal}:${botTotal}`,
+          comparison,
           yourAnswer: result.rounds
             .map((r, i) => `R${i + 1}: ${r.player === 'C' ? 'Cooperate' : 'Defect'}`)
             .join(' → '),

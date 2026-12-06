@@ -27,6 +27,8 @@ An interactive, bilingual (**繁體中文 / English**) psychology simulation web
 - **Informed Consent Gate**: requires an explicit consent checkbox before the first trial, with a clear "close the tab to withdraw" note.
 - **100% Solo & Zero External API**: All A/B conditions, simulated peers, countdowns, and game-theory opponents run locally in vanilla JavaScript.
 - **Full Ethical Debriefing (事後釋疑)**: Reveals hidden manipulations, shows the alternate A/B condition, and compares choices against published psychology studies.
+- **"You vs. Original Study" Bars**: Every debrief card visualizes the original study’s distribution or condition rates and marks your own choice or condition. These are conceptual comparisons, not replications.
+- **Local JSON/CSV Export**: Download this session’s random ID, conditions, responses, and debrief data. Files are created in the browser and never uploaded.
 - **Instant Bilingual Toggle**: Switch between `繁中` and `EN` on any screen without losing progress.
 - **Downloadable Subject Card (PNG)**: Generates a retro observation dossier card locally via HTML5 `<canvas>`.
 
