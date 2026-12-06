@@ -11,7 +11,6 @@ This handover document summarizes the current implementation of **Psych Dossier 
 - **Bilingual**: Full `zh-TW` (Traditional Chinese) and `en` (English) support via live switching (`#lang-toggle`).
 - **Privacy Rule**: Repo name (`psych-dossier-lab`) and all project files intentionally exclude personal names and student IDs.
 - **Pending Future Work (Not Started Yet)**:
-  - PowerPoint presentation (`.pptx`) — **explicitly held** until the user finishes testing/refining the website.
   - Final written report (Word/PDF).
 
 ---
@@ -27,6 +26,7 @@ This handover document summarizes the current implementation of **Psych Dossier 
 | `app.js` | State machine (`intro` → `trial` → `report`), timer cleanup (`clearActiveTimers()`), UI renderers for each trial, behavioral score computation, and HTML5 Canvas PNG export. |
 | `README.md` | Public GitHub overview and local run instructions. |
 | `preview.png` | 1200×630 social-share preview used by `og:image` / `twitter:image`. |
+| `psych-dossier-lab-presentation.pptx` | 10-slide bilingual (`zh-TW` / `en`) 16:9 presentation deck styled after the classified dossier UI. |
 
 ---
 
@@ -163,6 +163,14 @@ Verified bibliographic details:
 ### QA
 - Full 6-trial browser run on `http://localhost:8080`: 0 console errors, 0 uncaught page errors; consent gate, language toggle, all 6 trials, 6 comparison boxes, and PNG card download (`subj-2026-842-dossier.png`) verified.
 - Mobile viewport (`390×844`) re-verified after the `.lang-btn` fix: `#lang-toggle` stays single-line with no horizontal overflow.
+
+---
+
+## 4h. Bilingual Presentation Deck — 2026-12-06
+
+- Created `psych-dossier-lab-presentation.pptx` (10 slides, 16:9 widescreen) using `python-pptx` in the project's classified manila dossier palette (`#1e1d1a` desk, `#f2e9d5` paper, `#9e2a2b` stamp red, `#2d6a4f` declassified green).
+- Full bilingual (`zh-TW` + `en`) coverage across: Cover (with `preview.png`), Project Motivation & Design Goals, System Architecture & Research Ethics, Trials 01–06, Declassification Report & PNG Export, Reference Audit & QA, 3-Minute Live Demo Guide, and Conclusion + APA 7th References.
+- Excludes personal names and student IDs per the privacy rule.
 
 ---
 
