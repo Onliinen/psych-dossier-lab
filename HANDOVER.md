@@ -26,7 +26,7 @@ This handover document summarizes the current implementation of **Psych Dossier 
 | `app.js` | State machine (`intro` → `trial` → `report`), timer cleanup (`clearActiveTimers()`), UI renderers for each trial, behavioral score computation, and HTML5 Canvas PNG export. |
 | `README.md` | Public GitHub overview and local run instructions. |
 | `preview.png` | 1200×630 social-share preview used by `og:image` / `twitter:image`. |
-| `psych-dossier-lab-presentation.pptx` | 10-slide bilingual (`zh-TW` / `en`) 16:9 presentation deck styled after the classified dossier UI. |
+| `psych-dossier-lab-presentation.pptx` | 9-slide bilingual (`zh-TW` / `en`) 16:9 presentation deck styled after the classified dossier UI. |
 
 ---
 
@@ -168,8 +168,8 @@ Verified bibliographic details:
 
 ## 4h. Bilingual Presentation Deck — 2026-12-06
 
-- Created `psych-dossier-lab-presentation.pptx` (10 slides, 16:9 widescreen) using `python-pptx` in the project's classified manila dossier palette (`#1e1d1a` desk, `#f2e9d5` paper, `#9e2a2b` stamp red, `#2d6a4f` declassified green) with `KaiTi` typography for Chinese text.
-- Full bilingual (`zh-TW` + `en`) coverage across: Cover (with `preview.png` and presenter name `黎兆`), Project Motivation & Design Goals, System Architecture & Research Ethics, Trials 01–06, Declassification Report & PNG Export, Reference Audit & QA, 3-Minute Live Demo Guide, and Conclusion + APA 7th References.
+- Created `psych-dossier-lab-presentation.pptx` (trimmed from 10 to 9 slides, 16:9 widescreen) using `python-pptx` in the project's classified manila dossier palette (`#1e1d1a` desk, `#f2e9d5` paper, `#9e2a2b` stamp red, `#2d6a4f` declassified green) with `KaiTi` typography for Chinese text.
+- Full bilingual (`zh-TW` + `en`) coverage across: Cover (with `preview.png`, presenter name `黎兆`, and clickable link to `https://onliinen.github.io/psych-dossier-lab/?v=deploy`), Project Motivation & Design Goals, System Architecture & Research Ethics, Trials 01–06, Declassification Report & PNG Export, Reference Audit & QA, and Conclusion + APA 7th References (removed the live demo slide to fit presentation time; updated `FILE // REF-09` and `SLIDE 02 / 09`–`SLIDE 09 / 09`).
 - Web app and repo files continue to exclude personal names and student IDs; presenter name `黎兆` appears only on the presentation cover slide as requested.
 
 ---
