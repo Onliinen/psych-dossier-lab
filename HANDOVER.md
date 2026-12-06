@@ -136,9 +136,8 @@ Verified bibliographic details:
 
 ---
 
-## 4f. Comparison Bars & Local Response Export — 2026-12-06
+## 4f. Comparison Bars — 2026-12-06
 
-### "You vs. Original Study" bars
 - Each `debrief()` return now includes a localized `comparison` object: `caption`, `userTag`, two `bars`, and an optional `note`.
 - `renderComparison()` in `app.js` draws the bars inside each debrief card and marks the user’s choice/condition/outcome with a red tag.
 - The bars are conceptual comparisons, not replications. A global disclaimer under the debrief heading says the scenarios, samples, and procedures differ from the originals.
@@ -147,18 +146,10 @@ Verified bibliographic details:
   - Asch uses the 32% critical-trial conformity rate and notes that ~75% conformed at least once; the 32% is trial-level, not participant-level.
   - Bystander splits help/no-help within the user’s assigned condition (85%/15% alone; 31%/69% crowd).
   - Prisoner’s Dilemma compares the user’s cooperation rate with Tit-for-Tat’s actual cooperation rate in that session.
-
-### JSON / CSV export
-- Report screen now has an `EXPORT THIS SESSION` panel with `Download JSON` and `Download CSV`.
-- JSON schema v1 includes: `subjectId`, `language`, `conditions`, profile scores/archetype (`archetypeKey` plus localized label), all six trial debriefs, `comparison` data, and raw `response` objects.
-- CSV uses UTF-8 with BOM, quoted/escaped fields, one row per trial, and columns for condition, manipulated flag, answer, comparison bars, archetype key, and raw response JSON.
-- Files are generated with `Blob` + `URL.createObjectURL`; nothing is uploaded. The privacy copy now says files are created only when the user chooses to download.
-- Download status is announced via `role="status"` / `aria-live="polite"`.
+- JSON/CSV response export was removed on 2026-12-06; only the PNG dossier card download remains.
 
 ### QA
-- Full 6-trial flow: 6 comparison boxes rendered, 2 export buttons present.
-- JSON parsed successfully; 6 trials, 6 comparisons, all raw responses present.
-- CSV header/data row verified; BOM present in the Blob; quotes and embedded JSON escaped correctly.
+- Full 6-trial flow: 6 comparison boxes rendered; PNG download button present.
 - English report copy checked.
 - Lighthouse on the report: Accessibility 100, Best Practices 100, SEO 100.
 

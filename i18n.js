@@ -24,7 +24,7 @@ window.I18N = {
     specTimeTitle: '預估時間',
     specTimeDesc: '約 2–3 分鐘（共 6 項經典實驗模擬）',
     specPrivacyTitle: '隱私與倫理',
-    specPrivacyDesc: '純瀏覽器本地運算，不上傳作答紀錄；只有你主動下載時才會存成檔案。',
+    specPrivacyDesc: '純瀏覽器本地運算，不儲存或上傳作答紀錄',
     startBtn: '簽署入檔並開始實驗 →',
     randomSeedNote: '已指派隨機檔案編號，所有分組變數已封存。',
 
@@ -51,13 +51,6 @@ window.I18N = {
     comparisonYou: '你',
     comparisonDisclaimer:
       '原研究數字僅供概念對照；本模擬的情境、樣本與程序與原研究不同。',
-    exportHeading: '下載本次作答資料',
-    exportPrivacyNote:
-      'JSON 適合完整備份；CSV 適合匯入 Excel 或試算表。檔案只包含本次隨機編號與作答，不會上傳。',
-    exportJsonBtn: '下載 JSON',
-    exportCsvBtn: '下載 CSV',
-    jsonDownloaded: 'JSON 作答資料已開始下載。',
-    csvDownloaded: 'CSV 作答資料已開始下載。',
 
     // Archetypes
     archAnalystName: '冷靜拆解的獨立觀察者',
@@ -106,8 +99,7 @@ window.I18N = {
     specTimeTitle: 'ESTIMATED TIME',
     specTimeDesc: '2–3 minutes across 6 classic experiment simulations',
     specPrivacyTitle: 'ETHICS & PRIVACY',
-    specPrivacyDesc:
-      'Runs locally in your browser; responses are never uploaded. Files are created only when you choose to download them.',
+    specPrivacyDesc: 'Zero server calls or tracking; data stays in memory only',
     startBtn: 'Sign Intake & Begin Protocol →',
     randomSeedNote: 'Random subject dossier ID assigned. Hidden conditions sealed.',
 
@@ -134,13 +126,6 @@ window.I18N = {
     comparisonYou: 'YOU',
     comparisonDisclaimer:
       'Original-study figures are for conceptual comparison only; this simulation differs in scenario, sample, and procedure.',
-    exportHeading: 'EXPORT THIS SESSION',
-    exportPrivacyNote:
-      'JSON is a full backup; CSV is ready for Excel or a spreadsheet. Files contain only this session’s random ID and responses; nothing is uploaded.',
-    exportJsonBtn: 'Download JSON',
-    exportCsvBtn: 'Download CSV',
-    jsonDownloaded: 'JSON response data is downloading.',
-    csvDownloaded: 'CSV response data is downloading.',
 
     // Archetypes
     archAnalystName: 'The Independent Systems Analyst',

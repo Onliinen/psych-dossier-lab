@@ -735,29 +735,9 @@
       debriefs,
       cogScore,
       socScore,
-      archKey,
       archName: t(`${archKey}Name`),
       archDesc: t(`${archKey}Desc`),
     };
-  }
-
-  function getTrialCondition(trialId) {
-    switch (trialId) {
-      case 'framing':
-        return state.conditions.framingVariant;
-      case 'anchoring':
-        return state.conditions.anchorVariant;
-      case 'bystander':
-        return state.conditions.bystanderVariant;
-      case 'sunkCost':
-        return 'single-condition';
-      case 'asch':
-        return 'unanimous-wrong';
-      case 'prisonersDilemma':
-        return 'tit-for-tat';
-      default:
-        return 'unknown';
-    }
   }
 
   function renderComparison(comparison) {
@@ -790,128 +770,6 @@
         ${comparison.note ? `<p class="comparison-note">${comparison.note}</p>` : ''}
       </div>
     `;
-  }
-
-  function buildExportPayload(profile) {
-    return {
-      app: 'Psych Dossier Lab',
-      schemaVersion: 1,
-      exportedAt: new Date().toISOString(),
-      subjectId: state.subjectId,
-      language: state.lang,
-      conditions: { ...state.conditions },
-      profile: {
-        cognitivePull: profile.cogScore,
-        socialSensitivity: profile.socScore,
-        archetypeKey: profile.archKey,
-        archetype: profile.archName,
-        archetypeDescription: profile.archDesc,
-      },
-      trials: window.EXPERIMENTS.trials.map((trial, idx) => {
-        const d = profile.debriefs[idx];
-        return {
-          id: trial.id,
-          order: trial.order,
-          name: d.name,
-          condition: getTrialCondition(trial.id),
-          manipulated: d.manipulated,
-          badge: d.badge,
-          yourAnswer: d.yourAnswer,
-          conditionText: d.conditionText,
-          lesson: d.lesson,
-          citation: d.citation,
-          comparison: d.comparison,
-          response: state.responses[trial.id],
-        };
-      }),
-    };
-  }
-
-  function csvEscape(value) {
-    const text = value == null ? '' : String(value);
-    return `"${text.replace(/"/g, '""')}"`;
-  }
-
-  function buildCsv(profile) {
-    const exportedAt = new Date().toISOString();
-    const rows = [
-      [
-        'subject_id',
-        'exported_at',
-        'language',
-        'archetype_key',
-        'archetype',
-        'cognitive_pull',
-        'social_sensitivity',
-        'trial_id',
-        'trial_order',
-        'trial_name',
-        'condition',
-        'manipulated',
-        'badge',
-        'your_answer',
-        'comparison_caption',
-        'comparison_bars',
-        'raw_response',
-      ],
-    ];
-
-    window.EXPERIMENTS.trials.forEach((trial, idx) => {
-      const d = profile.debriefs[idx];
-      rows.push([
-        state.subjectId,
-        exportedAt,
-        state.lang,
-        profile.archKey,
-        profile.archName,
-        profile.cogScore,
-        profile.socScore,
-        trial.id,
-        trial.order,
-        d.name,
-        getTrialCondition(trial.id),
-        d.manipulated ? 'true' : 'false',
-        d.badge,
-        d.yourAnswer,
-        d.comparison ? d.comparison.caption : '',
-        d.comparison
-          ? d.comparison.bars
-              .map((bar) => `${bar.label}: ${bar.percent}%${bar.isUser ? ' (you)' : ''}`)
-              .join(' | ')
-          : '',
-        JSON.stringify(state.responses[trial.id]),
-      ]);
-    });
-
-    return '\uFEFF' + rows.map((row) => row.map(csvEscape).join(',')).join('\r\n');
-  }
-
-  function downloadTextFile(filename, content, mime) {
-    const blob = new Blob([content], { type: mime });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = filename;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
-  }
-
-  function downloadResponsesJson(profile) {
-    downloadTextFile(
-      `${state.subjectId.toLowerCase()}-responses.json`,
-      JSON.stringify(buildExportPayload(profile), null, 2),
-      'application/json;charset=utf-8'
-    );
-  }
-
-  function downloadResponsesCsv(profile) {
-    downloadTextFile(
-      `${state.subjectId.toLowerCase()}-responses.csv`,
-      buildCsv(profile),
-      'text/csv;charset=utf-8'
-    );
   }
 
   /* Final Report Screen */
@@ -964,17 +822,6 @@
       </div>
       <div id="download-status" role="status" aria-live="polite" aria-atomic="true" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--stamp-green);min-height:18px;"></div>
 
-      <section class="export-panel" aria-labelledby="export-heading">
-        <div class="export-copy">
-          <h2 id="export-heading" class="export-title">${t('exportHeading')}</h2>
-          <p class="export-note">${t('exportPrivacyNote')}</p>
-        </div>
-        <div class="btn-row">
-          <button id="download-json-btn" class="btn btn-secondary" type="button">${t('exportJsonBtn')}</button>
-          <button id="download-csv-btn" class="btn btn-secondary" type="button">${t('exportCsvBtn')}</button>
-        </div>
-      </section>
-
       <h2 class="debrief-section-title">${t('debriefHeading')}</h2>
       <p class="comparison-disclaimer">${t('comparisonDisclaimer')}</p>
       ${profile.debriefs
@@ -1000,16 +847,6 @@
     document.getElementById('download-card-btn').addEventListener('click', () => {
       downloadDossierPng(profile);
       downloadStatus.textContent = t('cardDownloaded');
-    });
-
-    document.getElementById('download-json-btn').addEventListener('click', () => {
-      downloadResponsesJson(profile);
-      downloadStatus.textContent = t('jsonDownloaded');
-    });
-
-    document.getElementById('download-csv-btn').addEventListener('click', () => {
-      downloadResponsesCsv(profile);
-      downloadStatus.textContent = t('csvDownloaded');
     });
 
     document.getElementById('restart-btn').addEventListener('click', () => {

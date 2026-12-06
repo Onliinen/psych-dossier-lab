@@ -855,44 +855,6 @@ body {
   margin: 0;
 }
 
-/* Local response export */
-.export-panel {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  margin: 6px 0 22px;
-  padding: 14px 16px;
-  border: 1px dashed var(--paper-border);
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.32);
-}
-
-.export-copy {
-  min-width: 0;
-  flex: 1 1 320px;
-}
-
-.export-title {
-  margin: 0 0 4px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.07em;
-  color: var(--ink-primary);
-}
-
-.export-note {
-  margin: 0;
-  max-width: 60ch;
-  font-size: 0.84rem;
-  color: var(--ink-muted);
-}
-
-.export-panel .btn-row {
-  margin: 0;
-}
-
 /* Debriefing Accordion / Cards */
 .debrief-section-title {
   font-family: var(--font-mono);
@@ -1085,19 +1047,6 @@ body {
   .asch-layout,
   .metrics-grid {
     grid-template-columns: 1fr;
-  }
-
-  .export-panel {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .export-panel .btn-row {
-    width: 100%;
-  }
-
-  .export-panel .btn {
-    flex: 1 1 auto;
   }
 
   .comparison-caption {
