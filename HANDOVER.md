@@ -155,6 +155,17 @@ Verified bibliographic details:
 
 ---
 
+## 4g. UI Polish & Mobile QA — 2026-12-06
+
+- **Trial 03 briefing heading (`d3fa80e`)** — extended `.briefing-box h2` in `styles.css` to `.briefing-box h2, .briefing-box h3` so Trial 03's `<h3>` backstory heading (`renderSunkCost` in `app.js`) matches the red monospace uppercase dossier heading style.
+- **Mobile language toggle (`6512015`)** — added `flex-shrink: 0` to `.topbar-controls` and `white-space: nowrap` to `.lang-btn` in `styles.css` so `#lang-toggle` (`繁中 / EN`) stays on one line on narrow viewports (`390×844`) instead of wrapping `繁中` vertically.
+
+### QA
+- Full 6-trial browser run on `http://localhost:8080`: 0 console errors, 0 uncaught page errors; consent gate, language toggle, all 6 trials, 6 comparison boxes, and PNG card download (`subj-2026-842-dossier.png`) verified.
+- Mobile viewport (`390×844`) re-verified after the `.lang-btn` fix: `#lang-toggle` stays single-line with no horizontal overflow.
+
+---
+
 ## 5. Suggested Manual Checks & Possible OpenCode Tweaks
 When you test the site yourself (or ask OpenCode to refine it), here are high-value things to check/customize:
 1. **Scenario Tone & Relatability**: Review the wording in `experiments.js` (e.g., Trial 01 flu numbers, Trial 02 vintage stopwatch prices, Trial 03 camping vs board-game prices) to match your preferred campus vibe.
