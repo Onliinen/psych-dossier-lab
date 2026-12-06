@@ -119,7 +119,7 @@ window.EXPERIMENTS = {
           lesson:
             'Both versions have identical mathematical outcomes (200 healthy = 400 infected). Yet humans tend to be risk-averse under gain frames and risk-seeking under loss frames—a cornerstone of Prospect Theory showing losses loom larger than equivalent gains.',
           citation:
-            'Tversky, A., & Kahneman, D. (1981). Science, 211(4481), 453–458. (Asian Disease Problem: 72% chose the sure option in the gain frame, while 78% chose the risky gamble in the loss frame.)',
+            'Tversky, A., & Kahneman, D. (1981). The framing of decisions and the psychology of choice. Science, 211(4481), 453–458. (Asian Disease Problem: 72% chose the sure option in the gain frame, while 78% chose the risky gamble in the loss frame.)',
         };
       },
     },
@@ -187,7 +187,7 @@ window.EXPERIMENTS = {
               ? '你被隨機分派到【低錨點組】（NT$ 450 / $15）。另一半受試者看到的隨機參考數字高達【NT$ 6,500 / $210】！'
               : '你被隨機分派到【高錨點組】（NT$ 6,500 / $210）。另一半受試者看到的隨機參考數字僅有【NT$ 450 / $15】！',
             lesson:
-              '當我們對某個數值缺乏把握時，大腦會抓緊第一個出現的數字當作「心理船錨」，再從該數字做「不充分的調整（Insufficient Adjustment）」。即使明知那個數字是隨機的，高錨點組的平均估價仍會顯著高於低錨點組。',
+              '當我們對某個數值缺乏把握時，大腦會抓緊第一個出現的數字當作「心理船錨」，再從該數字做「不充分的調整（Insufficient Adjustment）」。即使明知那個數字是隨機的，高錨點組的估價中位數仍會顯著高於低錨點組。',
             citation:
               'Tversky, A., & Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. Science, 185(4157), 1124–1131.（經典幸運輪盤實驗：轉到 10 的組別估計聯合國非洲國家佔比中位數為 25%；轉到 65 的組別卻高達 45%。）',
           };
@@ -201,9 +201,9 @@ window.EXPERIMENTS = {
             ? 'You were randomly assigned to the [LOW ANCHOR] ($15 / NT$ 450). The other half of subjects saw a [HIGH ANCHOR] ($210 / NT$ 6,500).'
             : 'You were randomly assigned to the [HIGH ANCHOR] ($210 / NT$ 6,500). The other half of subjects saw a [LOW ANCHOR] ($15 / NT$ 450).',
           lesson:
-            'Under uncertainty, the mind latches onto the first number it sees—even an arbitrary one—and adjusts insufficiently away from it. High-anchor groups routinely give substantially higher estimates than low-anchor groups.',
+            'Under uncertainty, the mind latches onto the first number it sees—even an arbitrary one—and adjusts insufficiently away from it. High-anchor groups\' median estimates remain substantially higher than those of low-anchor groups.',
           citation:
-            'Tversky, A., & Kahneman, D. (1974). Science, 185(4157), 1124–1131. (Wheel of Fortune study: landing on 10 yielded a 25% median estimate of African UN nations; landing on 65 yielded 45%.)',
+            'Tversky, A., & Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. Science, 185(4157), 1124–1131. (Wheel of Fortune study: landing on 10 yielded a 25% median estimate of African UN nations; landing on 65 yielded 45%.)',
         };
       },
     },
@@ -275,7 +275,7 @@ window.EXPERIMENTS = {
             lesson:
               '經濟學與心理學指出，已經花出去且拿不回來的金錢或時間（沉沒成本）在理性上應該歸零。但人們為了逃避「承認自己浪費了錢」的心理痛感，常會強迫自己繼續投入更多時間去承受比較差的體驗。',
             citation:
-              'Arkes, H. R., & Blumer, C. (1985). The psychology of sunk cost. Organizational Behavior and Human Decision Processes, 35(1), 124–140.（經典「滑雪之旅問題」：100 美元 vs 50 美元不可退門票衝突時，超過半數受試者選擇較貴但較不好玩的行程。）',
+              'Arkes, H. R., & Blumer, C. (1985). The psychology of sunk cost. Organizational Behavior and Human Decision Processes, 35(1), 124–140.（經典「滑雪之旅問題」實驗 1：100 美元 vs 50 美元不可退門票衝突時，54%（33/61）受試者選擇較貴但較不好玩的行程。）',
           };
         }
         return {
@@ -287,7 +287,7 @@ window.EXPERIMENTS = {
           lesson:
             'Rationally, unrecoverable money or effort should carry zero weight in future decisions. Yet to avoid the psychological sting of feeling "wasteful," people frequently endure worse experiences just to justify a larger past expense.',
           citation:
-            'Arkes, H. R., & Blumer, C. (1985). Organizational Behavior and Human Decision Processes, 35(1), 124–140. (The Ski Trip Problem: over half of respondents chose the less enjoyable $100 Michigan trip over the more fun $50 Wisconsin trip.)',
+            'Arkes, H. R., & Blumer, C. (1985). The psychology of sunk cost. Organizational Behavior and Human Decision Processes, 35(1), 124–140. (Ski Trip Problem, Exp. 1: 54% (33/61) chose the less enjoyable $100 Michigan trip over the more fun $50 Wisconsin trip.)',
         };
       },
     },
@@ -322,7 +322,7 @@ window.EXPERIMENTS = {
             lesson:
               '當團體中幾乎所有人都給出同一個答案時，即使肉眼明明看得出不同，個人仍可能因「規範性社會影響」（怕顯得格格不入）或「資訊性社會影響」（懷疑是不是自己看錯）而向多數妥協。',
             citation:
-              'Asch, S. E. (1951). Effects of group pressure upon the modification and distortion of judgments. In H. Guetzkow (Ed.), Groups, leadership and men.（原研究結果：75% 受試者至少從眾答錯一次；所有關鍵題目中約有 37% 選擇跟隨錯誤多數。）',
+              'Asch, S. E. (1951). Effects of group pressure upon the modification and distortion of judgments. In H. Guetzkow (Ed.), Groups, leadership and men; research in human relations (pp. 177–190). Carnegie Press.（原研究：50 名受試者、12 個關鍵題目；約 75% 至少從眾一次，關鍵題目約 32% 從眾。1956 年擴大研究常引用為 37%。原研究基本實驗為 8 人團體（7 名同謀者），本模擬簡化為 5 人（4 名同謀者）。）',
           };
         }
         return {
@@ -335,7 +335,7 @@ window.EXPERIMENTS = {
           lesson:
             'Even on unambiguous perceptual tasks, unanimous group consensus triggers Normative Influence (fear of standing out) and Informational Influence (self-doubt), pulling many participants away from their own eyes.',
           citation:
-            'Asch, S. E. (1951). Groups, leadership and men. (75% of participants conformed at least once across critical trials; ~37% of all critical responses conformed to the incorrect majority.)',
+            'Asch, S. E. (1951). Effects of group pressure upon the modification and distortion of judgments. In H. Guetzkow (Ed.), Groups, leadership and men; research in human relations (pp. 177–190). Carnegie Press. (Original: 50 participants, 12 critical trials; ~75% conformed at least once, ~32% of critical responses conformed. The larger 1956 study is often cited as ~37%. The original basic experiment used an 8-person group (7 confederates); this simulation uses a 5-person group (4 confederates).)',
         };
       },
     },
@@ -364,7 +364,7 @@ window.EXPERIMENTS = {
             lesson:
               '當我們以為現場有很多人時，會出現「責任分散（Diffusion of Responsibility）」與「多元無知（Pluralistic Ignorance）」——心想「應該已經有人按下去了吧」，反而讓救援率大幅下降。',
             citation:
-              'Darley, J. M., & Latané, B. (1968). Bystander intervention in emergencies: Diffusion of responsibility. Journal of Personality and Social Psychology, 8(4), 377–383.（經典癲癇模擬實驗：以為只有自己聽到求救時 85% 主動幫忙；以為還有 4 位旁觀者在場時，幫忙比例驟降至 31%。）',
+              'Darley, J. M., & Latané, B. (1968). Bystander intervention in emergencies: Diffusion of responsibility. Journal of Personality and Social Psychology, 8(4, Pt. 1), 377–383.（經典癲癇模擬實驗：以為只有自己聽到求救時 85% 主動幫忙；以為還有 4 位旁觀者在場時，幫忙比例驟降至 31%。）',
           };
         }
         return {
@@ -378,7 +378,7 @@ window.EXPERIMENTS = {
           lesson:
             'Believing others are present triggers Diffusion of Responsibility ("someone else will handle it") and Pluralistic Ignorance, dramatically reducing how quickly—or whether—an individual steps in.',
           citation:
-            'Darley, J. M., & Latané, B. (1968). Journal of Personality and Social Psychology, 8(4), 377–383. (Seizure intercom study: 85% helped when believing they were alone vs. 31% when believing 4 others were also listening.)',
+            'Darley, J. M., & Latané, B. (1968). Bystander intervention in emergencies: Diffusion of responsibility. Journal of Personality and Social Psychology, 8(4, Pt. 1), 377–383. (Seizure intercom study: 85% helped when believing they were alone vs. 31% when believing 4 other bystanders were also listening.)',
         };
       },
     },
@@ -409,7 +409,7 @@ window.EXPERIMENTS = {
             lesson:
               '單看一回合時「背叛」似乎最划算，但在重複互動的社會裡，過度背叛會立刻引發對方報復並陷入雙輸；反而是「友善起手、對背叛有底線、對方回頭就原諒」的策略最能創造長期雙贏。',
             citation:
-              'Axelrod, R. (1984). The Evolution of Cooperation. Basic Books.（電腦錦標賽證明由心理學家 Anatol Rapoport 提交的極簡策略「Tit-for-Tat」擊敗所有複雜算計策略奪冠。）',
+              'Axelrod, R. (1984). The evolution of cooperation. Basic Books.（電腦錦標賽證明由心理學家 Anatol Rapoport 提交的極簡策略「Tit-for-Tat」擊敗所有複雜算計策略奪冠。）',
           };
         }
         return {
@@ -424,7 +424,7 @@ window.EXPERIMENTS = {
           lesson:
             'While defection maximizes single-round gain, repeated social exchange punishes exploitation and rewards strategies that are nice initially, retaliatory when betrayed, and forgiving once trust resumes.',
           citation:
-            'Axelrod, R. (1984). The Evolution of Cooperation. Basic Books. (Tournament winner: Anatol Rapoport’s simple Tit-for-Tat strategy outperformed all aggressive and complex rivals.)',
+            'Axelrod, R. (1984). The evolution of cooperation. Basic Books. (Tournament winner: Anatol Rapoport’s simple Tit-for-Tat strategy outperformed all aggressive and complex rivals.)',
         };
       },
     },

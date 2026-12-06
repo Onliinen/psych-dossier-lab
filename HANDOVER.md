@@ -102,6 +102,26 @@ Fixes and polish applied during the pre-presentation check:
 4. **SEO / sharing** — added `meta description`, canonical URL, theme color, inline SVG favicon, Open Graph + Twitter Card tags, and a 1200×630 `preview.png`.
 5. **PNG download** — the temporary `<a>` element is now appended to the DOM before `click()` (better Safari/iOS compatibility) and removed afterwards.
 
+---
+
+## 4d. Reference Audit — 2026-12-06
+
+All six citations in `experiments.js` were checked against the original papers and Crossref metadata:
+
+1. **Asch (1951) corrected** — the original chapter reports **~32%** conformity across critical trials (not 37%). The commonly cited **37%** comes from Asch's larger **1956** monograph. The debrief now states both, adds the full chapter details (pp. 177–190, Carnegie Press), and notes that the original basic experiment used an 8-person group (7 confederates) while this simulation uses 4 confederates.
+2. **Missing English titles added** — the English citations for Tversky & Kahneman (1974, 1981), Arkes & Blumer (1985), Darley & Latané (1968), and Asch (1951) were missing article/chapter titles; all now include them.
+3. **Darley & Latané issue number** — corrected to `8(4, Pt. 1), 377–383` to match the journal's actual issue numbering.
+4. **Arkes & Blumer statistic sharpened** — replaced the vague "over half" with the Experiment 1 result: **54% (33/61)** chose the less enjoyable $100 Michigan trip over the more fun $50 Wisconsin trip.
+5. **Anchoring wording** — changed "average estimate" to **"median estimate"** to match Tversky & Kahneman's (1974) reported statistic (25% vs. 45%).
+6. **APA reference list** — added a full reference list to `README.md`.
+
+Verified bibliographic details:
+- Tversky & Kahneman (1981), *Science*, 211(4481), 453–458 — DOI `10.1126/science.7455683`
+- Tversky & Kahneman (1974), *Science*, 185(4157), 1124–1131 — DOI `10.1126/science.185.4157.1124`
+- Arkes & Blumer (1985), *OBHDP*, 35(1), 124–140 — DOI `10.1016/0749-5978(85)90049-4`
+- Darley & Latané (1968), *JPSP*, 8(4, Pt. 1), 377–383 — DOI `10.1037/h0025589`
+- Asch (1951), in H. Guetzkow (Ed.), *Groups, leadership and men; research in human relations* (pp. 177–190), Carnegie Press
+- Axelrod (1984), *The evolution of cooperation*, Basic Books
 
 ---
 
