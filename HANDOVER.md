@@ -4,14 +4,28 @@ This handover document summarizes the current implementation of **Psych Dossier 
 
 ---
 
+## 0. Submission Snapshot — 2026-12-11
+
+- **Project status**: Ready to submit. The live GitHub Pages build and the 9-slide presentation deck have both passed final checks.
+- **Live URL**: https://onliinen.github.io/psych-dossier-lab/
+- **Repo state**: `main` at `2f11544` (`Polish presentation and record final pre-presentation QA`); working tree clean.
+- **Project QA**: Full 6-trial live pass, consent gate, bilingual switching, 6 comparison bars, PNG download, restart reset, 0 console errors, Lighthouse Accessibility / Best Practices / SEO = 100.
+- **PPT**: `psych-dossier-lab-presentation.pptx` — 9 slides, 16:9, visually checked and fact-checked; references and live-demo link corrected.
+- **Remaining external deliverable**: Separate final written report (Word/PDF). It is not stored in this repo.
+- **Privacy**: No personal names or student IDs in the web app or repo files; presenter name `黎兆` appears only on the PPT cover.
+
+---
+
 ## 1. Project Overview & Constraints
 - **Purpose**: Final semester psychology project — an interactive, shareable "Classified Lab Dossier" simulating 6 classic cognitive & social psychology experiments.
 - **Presentation Date**: **December 15, 2026 (12/15)** *(corrected from the older 11/03 / Nov 2 reference in the prompt)*.
 - **Zero-API Static Architecture**: Pure vanilla **HTML + CSS + JavaScript**. No backend, no build step, no external API keys, and 100% playable by a single user.
 - **Bilingual**: Full `zh-TW` (Traditional Chinese) and `en` (English) support via live switching (`#lang-toggle`).
 - **Privacy Rule**: Repo name (`psych-dossier-lab`) and all project files intentionally exclude personal names and student IDs.
-- **Pending Future Work (Not Started Yet)**:
-  - Final written report (Word/PDF).
+- **Submission Status**: Website and PPT are submission-ready as of 2026-12-11.
+- **Pending External Work**:
+  - Final written report (Word/PDF) — separate deliverable, not included in this repo.
+  - Optional: export a backup PDF of the PPT and rehearse the live demo before 2026-12-15.
 
 ---
 
