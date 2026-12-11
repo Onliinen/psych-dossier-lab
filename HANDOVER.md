@@ -47,7 +47,7 @@ Initialized in `EXPERIMENTS.createSessionConditions()`:
    - Note: `responses.anchoring.langAtAnswer` records which currency scale (`zh-TW` NT$ vs `en` USD) was used at submission so debriefing normalization remains accurate even if the user toggles languages afterward.
 4. **Trial 03 — Sunk Cost**: `.choice-btn[data-choice="expensive"|"enjoyable"]`
 5. **Trial 04 — Asch Conformity**:
-   - Staggered confederate messages (`700ms` intervals via `addTimeout`) render into `#peer-list`.
+   - Staggered confederate messages (`750/1550/2350/3150ms` via `addTimeout`, roughly 800ms apart) render into `#peer-list`.
    - `.asch-opt` buttons (`A`, `B`, `C`) unlock after all 4 simulated peers post; `B` (`132px`) matches Target (`132px`), while confederates pick `C` (`168px`).
 6. **Trial 05 — Bystander Effect**:
    - `12s` countdown (`addInterval`) updating `#countdown-pill`.
@@ -169,8 +169,26 @@ Verified bibliographic details:
 ## 4h. Bilingual Presentation Deck — 2026-12-06
 
 - Created `psych-dossier-lab-presentation.pptx` (trimmed from 10 to 9 slides, 16:9 widescreen) using `python-pptx` in the project's classified manila dossier palette (`#1e1d1a` desk, `#f2e9d5` paper, `#9e2a2b` stamp red, `#2d6a4f` declassified green) with `KaiTi` typography for Chinese text.
-- Full bilingual (`zh-TW` + `en`) coverage across: Cover (with `preview.png`, presenter name `黎兆`, and clickable link to `https://onliinen.github.io/psych-dossier-lab/?v=deploy`), Project Motivation & Design Goals, System Architecture & Research Ethics, Trials 01–06, Declassification Report & PNG Export, Reference Audit & QA, and Conclusion + APA 7th References (removed the live demo slide to fit presentation time; updated `FILE // REF-09` and `SLIDE 02 / 09`–`SLIDE 09 / 09`).
+- Full bilingual (`zh-TW` + `en`) coverage across: Cover (with `preview.png`, presenter name `黎兆`, and clickable link to `https://onliinen.github.io/psych-dossier-lab/`), Project Motivation & Design Goals, System Architecture & Research Ethics, Trials 01–06, Declassification Report & PNG Export, Reference Audit & QA, and Conclusion + Core References (full APA 7th list with DOIs remains in `README.md`; removed the live demo slide to fit presentation time; updated `FILE // REF-09` and `SLIDE 02 / 09`–`SLIDE 09 / 09`).
 - Web app and repo files continue to exclude personal names and student IDs; presenter name `黎兆` appears only on the presentation cover slide as requested.
+
+---
+
+## 4i. Final Pre-Presentation Check — 2026-12-11
+
+### Website
+- Live URL HTTP 200; live `app.js` / `i18n.js` confirmed comparison bars and PNG export, with no JSON/CSV UI remaining.
+- Full live 6-trial pass: consent gate disabled/enabled correctly; language switch mid-trial; Asch peer counter `4/4` and choices unlocked; bystander `12s` auto-timeout; PD pending move survived a language switch; 6 comparison boxes; PNG download status; restart reset consent and disabled the start button.
+- 0 console errors; Lighthouse Accessibility 100 / Best Practices 100 / SEO 100.
+- Mobile iframe test at `390×844` (375px effective content width): `scrollWidth === clientWidth`, no horizontal overflow, no element crossing the right edge.
+
+### Presentation
+- Corrected Asch pacing from `700ms` to `800ms` intervals to match the actual `750/1550/2350/3150ms` staggered peers.
+- Corrected slide 7 metric labels to match the report: 直覺捷思牽引度 (`cogScore`) / 社會場域與群體回應度 (`socScore`); replaced the "quadrant" wording with threshold/behavioral-signal wording.
+- Replaced "All 6 citations verified against Crossref DOIs" with "checked against original sources; full APA list with DOIs in README.md".
+- Changed slide 9 title to 核心參考文獻 and added APA-style italics for journal/book titles; the full APA list remains in `README.md`.
+- Removed the `?v=deploy` query from the cover's live-demo hyperlink.
+- Re-exported all 9 slides to PNG for visual verification; no overflow or overlap.
 
 ---
 
@@ -178,7 +196,7 @@ Verified bibliographic details:
 When you test the site yourself (or ask OpenCode to refine it), here are high-value things to check/customize:
 1. **Scenario Tone & Relatability**: Review the wording in `experiments.js` (e.g., Trial 01 flu numbers, Trial 02 vintage stopwatch prices, Trial 03 camping vs board-game prices) to match your preferred campus vibe.
 2. **Timer Pacing**:
-   - Asch peer delay is currently `700ms` per message (`app.js` line ~341).
+   - Asch peer messages are staggered at `750/1550/2350/3150ms` (`renderAsch` in `app.js`), i.e., roughly 800ms apart.
    - Bystander countdown is `12s` (`app.js` line ~365).
    - Adjust if you want faster/slower pacing during live class demos.
 3. **PNG Card Visual Polish**: Test `#download-card-btn` on both desktop and mobile browsers (especially Chinese font rendering inside `<canvas>` on different OSes).

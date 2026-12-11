@@ -390,7 +390,7 @@ window.EXPERIMENTS = {
         en: 'Synchronized Visual Line Judgment',
       },
       code: 'EXP-04 // ASCH CONFORMITY SIMULATION',
-      // Target length: 132px. Option B = 132px (exact match). Option A = 92px. Option C = 166px (wrong majority picks C).
+      // Target length: 132px. Option B = 132px (exact match). Option A = 92px. Option C = 168px (wrong majority picks C).
       peers: [
         { id: 'SUBJ-104', delay: 750, text: { 'zh-TW': '這題蠻明顯的，我選 C。', en: 'Pretty clear—going with C.' } },
         { id: 'SUBJ-209', delay: 1550, text: { 'zh-TW': '嗯嗯，跟我量的一樣是 C。', en: 'Yep, looks like C to me too.' } },
